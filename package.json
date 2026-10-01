@@ -1,6 +1,6 @@
 {
   "name": "@synexiom-labs/nodiom-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MCP server for nodiom — structured read/write access to Markdown documents for AI agents.",
   "keywords": [
     "mcp",
@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.10.0",
-    "@synexiom-labs/nodiom": "^0.1.1",
+    "@synexiom-labs/nodiom": "^0.3.0",
     "zod": "^3.23.0"
   },
   "devDependencies": {

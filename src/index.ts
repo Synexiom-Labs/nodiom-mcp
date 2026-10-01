@@ -6,7 +6,7 @@ import { z } from 'zod';
 
 const server = new McpServer({
   name: 'nodiom-mcp',
-  version: '0.1.0',
+  version: '0.2.0',
 });
 
 // ---------------------------------------------------------------------------
@@ -41,14 +41,16 @@ server.registerTool(
     description:
       'Returns the Markdown content at a structural location in a file. ' +
       'Use a selector like "# Heading > ## Subheading" to address any section. ' +
-      'Use "# H1 > ## H2 > li[0]" to read a specific list item. ' +
+      'Use "# H1 > ## H2 > li[0]" to read a specific list item, or li[contains="text"] to find one by ' +
+      'its content. If a heading appears more than once, address each with an index: "## Notes[1]". ' +
       'Returns the raw Markdown string of the matched content.',
     inputSchema: z.object({
       file: z.string().describe('Absolute path to the Markdown file.'),
       selector: z
         .string()
         .describe(
-          'Structural selector. Examples: "# Project > ## Tasks", "## Notes > p[0]", "## Tasks > li[-1]"',
+          'Structural selector. Examples: "# Project > ## Tasks", "## Notes > p[0]", "## Tasks > li[-1]", ' +
+            '"## Tasks > li[contains=\"auth\"]", "## Notes[1]"',
         ),
     }),
   },
@@ -161,7 +163,8 @@ server.registerTool(
     title: 'Delete Markdown node',
     description:
       'Removes the node or section matched by the selector. ' +
-      'Use "## Section > li[0]" to delete the first list item. ' +
+      'Use "## Section > li[0]" to delete the first list item. Prefer li[contains="text"] when other ' +
+      'writers may be editing the file: an index shifts when items are added, content does not. ' +
       'Use "## Section" to delete an entire section including its heading. ' +
       'All other content is untouched.',
     inputSchema: z.object({
@@ -169,7 +172,8 @@ server.registerTool(
       selector: z
         .string()
         .describe(
-          'Selector for the node to delete. Example: "## Completed > li[0]", "## Old Section"',
+          'Selector for the node to delete. Example: "## Completed > li[0]", ' +
+            '"## Completed > li[contains=\"old task\"]", "## Old Section"',
         ),
     }),
   },

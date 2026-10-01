@@ -144,7 +144,11 @@ Selectors are `" > "`-separated paths of heading and element segments:
 "## Tasks > li[-1]"                  → Last list item
 "## Notes > p[0]"                    → First paragraph
 "## Arch > table[0]"                 → First table
+"## Tasks > li[contains=\"auth\"]"    → The list item containing "auth"
+"## Notes[1]"                        → The second "## Notes", when the heading repeats
 ```
+
+A content selector (`li[contains="…"]`) must match exactly one item, and keeps pointing at the same item when others are added or removed — prefer it whenever more than one writer touches a file. A heading that appears more than once must be addressed with an index (`## Notes[0]`, `## Notes[1]`); the error lists the options. YAML or TOML frontmatter is preserved and never treated as a heading.
 
 When a selector doesn't match, the error includes fuzzy suggestions: `"Did you mean '## Tasks'?"`
 
