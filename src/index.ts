@@ -6,7 +6,7 @@ import { z } from 'zod';
 
 const server = new McpServer({
   name: 'nodiom-mcp',
-  version: '0.2.0',
+  version: '0.2.1',
 });
 
 // ---------------------------------------------------------------------------

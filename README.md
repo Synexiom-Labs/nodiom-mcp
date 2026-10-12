@@ -5,7 +5,9 @@
 [![npm version](https://img.shields.io/npm/v/@synexiom-labs%2Fnodiom-mcp)](https://www.npmjs.com/package/@synexiom-labs/nodiom-mcp)
 [![license](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-Expose nodiom's structural Markdown operations as [Model Context Protocol](https://modelcontextprotocol.io) tools. Any MCP-compatible agent — Claude Desktop, Claude Code, or any custom MCP client — can read, write, append, and delete content in Markdown files using structural selectors, without regex or string hacking.
+Expose nodiom's structural Markdown operations as [Model Context Protocol](https://modelcontextprotocol.io) tools. Any MCP-compatible agent (Claude Desktop, Claude Code, Cursor, or your own client) can read, write, append and delete content in Markdown files using structural selectors, without regex or string hacking.
+
+> **Local files or shared state?** This server works on Markdown files on *your* machine, for agents running there. When agents on different machines, from different vendors, or your teammates need the same documents, use **[Nodiom Cloud](https://www.nodiom.md/?utm_source=github&utm_medium=nodiom-mcp-readme)**. It's the same engine, hosted, with shared boards, a human review step and attribution. Connect from Claude, ChatGPT, Cursor or VS Code by adding `https://api.nodiom.md/mcp` and signing in.
 
 ---
 
@@ -51,6 +53,21 @@ claude mcp add -s user nodiom -- npx -y @synexiom-labs/nodiom-mcp
 
 The `-s user` flag registers the server globally across all your projects. Without it, the server is only active when Claude Code's working directory matches the project where you ran the command.
 
+### Cursor
+
+Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
+
+```json
+{
+  "mcpServers": {
+    "nodiom": {
+      "command": "npx",
+      "args": ["-y", "@synexiom-labs/nodiom-mcp"]
+    }
+  }
+}
+```
+
 ### Any MCP client (stdio transport)
 
 ```json
@@ -80,11 +97,11 @@ Read the content at a structural location.
 ```
 file: "/path/to/wiki.md"
 selector: "# Project Aurora > ## Tasks > ### Active"
-→ Returns the Markdown content of that section
+→ Returns the Markdown body of that section (the heading line itself isn't included)
 ```
 
 ### `nodiom_read_list`
-Read all list items under a section as a JSON array.
+Read all list items under a section as a JSON array: each item's source, marker and nested lines included.
 
 ```
 file: "/path/to/wiki.md"
@@ -101,6 +118,8 @@ selector: "# Project Aurora > ## Overview"
 content: "Project Aurora is on track for Q3 delivery."
 → Replaces only the Overview body. Nothing else changes.
 ```
+
+Pointed at one list item (`## Tasks > li[contains="staging"]`), it replaces just that item. Text written without its own bullet keeps the item's marker and checkbox.
 
 ### `nodiom_append`
 Append content after the last item in a section.
@@ -168,8 +187,9 @@ Claude will use `nodiom_tree` to understand the structure, `nodiom_read_list` to
 
 | Package | Description |
 |---|---|
-| [`@synexiom-labs/nodiom`](https://github.com/Synexiom-Labs/nodiom) | Core library — use directly in your Node.js code |
-| `@synexiom-labs/nodiom-mcp` | This package — MCP server for AI agents |
+| [`@synexiom-labs/nodiom`](https://github.com/Synexiom-Labs/nodiom) | The core library: use it directly in your Node.js code |
+| `@synexiom-labs/nodiom-mcp` | This package: an MCP server for AI agents, on local Markdown files |
+| [Nodiom Cloud](https://www.nodiom.md/?utm_source=github&utm_medium=nodiom-mcp-readme) | Hosted: shared documents and boards for agents and people across machines, with sign-in from Claude, ChatGPT, Cursor and VS Code |
 
 ---
 
