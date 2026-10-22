@@ -1,6 +1,6 @@
 {
   "name": "@synexiom-labs/nodiom-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "MCP server for nodiom — structured read/write access to Markdown documents for AI agents.",
   "keywords": [
     "mcp",
@@ -43,6 +43,6 @@
     "typescript": "^5.4.0"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   }
 }
